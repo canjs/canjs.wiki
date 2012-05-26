@@ -1,5 +1,12 @@
 ## Example Sites with Tutorials
 
+ - [CanJS Recipes](http://canjs.us/recipes.html)
+
+   A wide variety of CanJS examples covering all parts of CanJS.
+
+ - [Nettuts+ - Diving into CanJS](http://net.tutsplus.com/tutorials/javascript-ajax/diving-into-canjs/)
+
+   A four part series on using CanJS to build a contact manager.
 
 ## Blog Posts
 
@@ -14,5 +21,4 @@
 
  - [Hashchange routing with can.route part 1](http://bitovi.com/blog/2012/05/hashchange-routing-can-route-1.html)
  - [Hashchange routing with can.route part 2](http://bitovi.com/blog/2012/05/hashchange-routing-can-route-2.html)
-
 
