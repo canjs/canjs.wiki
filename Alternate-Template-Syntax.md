@@ -8,7 +8,7 @@
 		<a href="javascript://" data-category="all">All (<%= contacts.count('all') %>)</a>
 	</li>
 	<% $.each(categories, function(i, category){ %>
-		<li>
+		<li <%= (el)-> el.widget() %> >
 			<a href="javascript://" data-category="<%= category.data %>">
 				<%= category.name %> (<%= contacts.count(category.data) %>)
 			</a>
@@ -25,7 +25,7 @@
 		<a href="javascript://" data-category="all">All (|= contacts.count('all') |)</a>
 	</li>
 	| $.each(categories, function(i, category){ |
-		<li>
+		<li |= (el) -> el.widget() |>
 			<a href="javascript://" data-category="|= category.data |">
 				|= category.name | (|= contacts.count(category.data) |)
 			</a>
@@ -42,7 +42,24 @@ if(showNavigation)
    li
      a[href=javascript://][data-category=all] All ({{ contacts.count('all') }})
    [categories category]
-     li
+     li|li.widget()|
        a[href=javascript://][data-category={{ category.data }}]
          {{ category.name }} ({{ contacts.count('all') }})
+```
+
+
+## Valid HTML
+<ul class="nav nav-list" data-bind="if: showNavigation">
+	<li class="nav-header">Categories</li>
+	<li>
+		<a href="javascript://" data-category="all">All (<span data-bind="html: contacts.count('all')"></span>)</a>
+	</li>
+        <!-- ko foreach: categories -->
+		<li data-bind="widget: widget">
+			<a href="javascript://" data-bind="attr: {data-category: category.data}">
+				<%= category.name %> (<%= contacts.count(category.data) %>)
+			</a>
+		</li>
+	<!-- /ko -->
+</ul>
 ```
