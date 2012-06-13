@@ -3,7 +3,10 @@ Things a live-template should be able to do:
  - conditional blocks - if
  - looping
  - live-bind innerHTML, text, attribute values, attributes themselves
- - hook up functionality
+
+Nice to haves:
+
+ - hook up widgets/controls in the template
 
 ## Original
 
