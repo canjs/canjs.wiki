@@ -7,6 +7,7 @@ Things a live-template should be able to do:
 Nice to haves:
 
  - hook up widgets/controls in the template
+ - plugins
 
 ## Original
 
