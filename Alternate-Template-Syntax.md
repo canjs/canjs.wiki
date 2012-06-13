@@ -16,6 +16,7 @@
 </ul>
 ```
 ## Pipes
+```
 <ul class="nav nav-list">
 	<li class="nav-header">Categories</li>
 	<li>
