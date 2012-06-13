@@ -14,7 +14,7 @@ Things a live-template should be able to do:
 	<li>
 		<a href="javascript://" data-category="all">All (<%= contacts.count('all') %>)</a>
 	</li>
-	<% $.each(categories, function(i, category){ %>
+	<% categories.each(function(category){ %>
 		<li <%= (el)-> el.widget() %> >
 			<a href="javascript://" data-category="<%= category.data %>">
 				<%= category.name %> (<%= contacts.count(category.data) %>)
@@ -31,7 +31,7 @@ Things a live-template should be able to do:
 	<li>
 		<a href="javascript://" data-category="all">All (|= contacts.count('all') |)</a>
 	</li>
-	| $.each(categories, function(i, category){ |
+	| categories.each(function(category){ |
 		<li |= (el) -> el.widget() |>
 			<a href="javascript://" data-category="|= category.data |">
 				|= category.name | (|= contacts.count(category.data) |)
