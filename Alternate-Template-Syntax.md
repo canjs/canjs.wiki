@@ -48,7 +48,7 @@ if(showNavigation)
 ```
 
 
-## Valid HTML
+## Valid HTML (basically knockout)
 ```
 <ul class="nav nav-list" data-bind="if: showNavigation">
 	<li class="nav-header">Categories</li>
@@ -58,7 +58,8 @@ if(showNavigation)
         <!-- ko foreach: categories -->
 		<li data-bind="widget: widget">
 			<a href="javascript://" data-bind="attr: {data-category: category.data}">
-				<%= category.name %> (<%= contacts.count(category.data) %>)
+				<span data-bind="text: name"></span>
+                                (<span data-bind="text: data"></span>)
 			</a>
 		</li>
 	<!-- /ko -->
