@@ -36,12 +36,13 @@
 ## Indent sensitive
 
 ```
-ul.nav.nav-list
- li.nav-header Categories
- li
-   a[href=javascript://][data-category=all] All ({{ contacts.count('all') }})
- [categories category]
+if(showNavigation)
+  ul.nav.nav-list
+   li.nav-header Categories
    li
-     a[href=javascript://][data-category={{ category.data }}]
-       {{ category.name }} ({{ contacts.count('all') }})
+     a[href=javascript://][data-category=all] All ({{ contacts.count('all') }})
+   [categories category]
+     li
+       a[href=javascript://][data-category={{ category.data }}]
+         {{ category.name }} ({{ contacts.count('all') }})
 ```
