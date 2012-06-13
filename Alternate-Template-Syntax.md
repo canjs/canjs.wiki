@@ -49,6 +49,7 @@ if(showNavigation)
 
 
 ## Valid HTML
+```
 <ul class="nav nav-list" data-bind="if: showNavigation">
 	<li class="nav-header">Categories</li>
 	<li>
