@@ -1,3 +1,10 @@
+Things a live-template should be able to do:
+
+ - conditional blocks - if
+ - looping
+ - live-bind innerHTML, text, attribute values, attributes themselves
+ - hook up functionality
+
 ## Original
 
 ```
