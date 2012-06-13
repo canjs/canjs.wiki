@@ -47,7 +47,7 @@ Nice to haves:
 ## Indent sensitive
 
 ```
-if(showNavigation)
+if showNavigation
   ul.nav.nav-list
    li.nav-header Categories
    li
