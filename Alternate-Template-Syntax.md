@@ -59,6 +59,11 @@ Negatives:
   </ul>
 {{/if}}
 ```
+Positives:
+ - simple, few control structures
+Negatives
+ - helpers (like the number contacts for a given filter) will not work
+ - needs "computed" properties
 
 
 ## Pipes (alternative to ERB/EJS)
