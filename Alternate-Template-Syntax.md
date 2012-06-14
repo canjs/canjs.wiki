@@ -105,7 +105,7 @@ Negatives
 ```javascript
 if( showNavigation ){
   ul( {className: "nav nav-list"},
-    li( {className: "nav-header} )
+    li( {className: "nav-header} ),
     li(
       a( {href: "javascript://", data-category: "all"},
          "(", span( contacts.count('all') ), ")"
@@ -128,6 +128,7 @@ if( showNavigation ){
 Positives
  - can probably be done very lightweight if it can be done w/o parsing
  - valid JS
+ - easy on the eyes
 
 Negatives
  - I'm not sure how to make this do live-binding without parsing.
