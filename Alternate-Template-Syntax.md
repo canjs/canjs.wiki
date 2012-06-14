@@ -1,13 +1,16 @@
+The quest for the "perfect" live-binding template syntax would be:
+
+ - easy to make syntactically correct (meaning your code-editor probably supports its syntax)
+ - works when syntactically correct (meaning if your code-editor says it looks ok, the template works as expected)
+ - lends itself to a lightweight implementation
+
 Things a live-template should be able to do:
 
- - conditional blocks - if
+ - conditional blocks - if/else
  - looping
- - live-bind innerHTML, text, attribute values, attributes themselves
-
-Nice to haves:
-
+ - live-bind innerHTML, text, attribute values, attributes themselves (select)
  - hook up widgets/controls in the template
- - plugins
+ - plugins for common use
 
 ## EJS / ERB style
 
@@ -31,7 +34,8 @@ Nice to haves:
 
 Positives:
  - lightweight (not much parsing)
- - flexible (works with almost any JS)
+ - flexible (works with almost any JS), making plugins stupidly easy to write.
+ - ERB, so many IDEs support this syntax
 
 Negatives:
  - easy to make a syntax error
@@ -54,6 +58,9 @@ Negatives:
 </ul>
 | } |
 ```
+
+Positives / Negatives - Same as EJS, but a little lighter feeling. `|` doesn't conflict with html's `<` as much.
+
 ## CSS + Indent
 
 ```
