@@ -65,6 +65,8 @@ Negatives
  - helpers (like the number contacts for a given filter) will not work
  - needs "computed" properties
 
+More discussion [here](https://gist.github.com/292840).
+
 
 ## Pipes (alternative to ERB/EJS)
 ```
