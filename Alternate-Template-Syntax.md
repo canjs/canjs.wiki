@@ -1,4 +1,4 @@
-The quest for the "perfect" live-binding template syntax would be:
+The "perfect" live-binding template syntax would be:
 
  - easy to make syntactically correct (meaning your code-editor probably supports its syntax)
  - works when syntactically correct (meaning if your code-editor says it looks ok, the template works as expected)
