@@ -42,7 +42,23 @@ Negatives:
 
 ## Magic Tags and special control magic tags (Handlebars)
 
-(Example coming soon)
+```
+{{#if showNavigation}}
+  <ul class="nav nav-list">
+	<li class="nav-header">Categories</li>
+	<li>
+		<a href="javascript://" data-category="all">All ({{contacts.count('all')}})</a>
+	</li>
+	{{#each categories}}
+		<li>
+			<a href="javascript://" data-category="{{data}}">
+				{{name}} ({{ contacts.count(data) }})
+			</a>
+		</li>
+	{{/each}}
+  </ul>
+{{/if}}
+```
 
 
 ## Pipes (alternative to ERB/EJS)
