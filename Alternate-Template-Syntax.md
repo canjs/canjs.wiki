@@ -107,7 +107,7 @@ if( showNavigation ){
   ul( {className: "nav nav-list"},
     li( {className: "nav-header} ),
     li(
-      a( {href: "javascript://", data-category: "all"},
+      a( { href: "javascript://", "data-category": "all"},
          "(", span( contacts.count('all') ), ")"
       )
     ),
