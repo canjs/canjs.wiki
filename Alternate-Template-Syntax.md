@@ -9,7 +9,7 @@ Nice to haves:
  - hook up widgets/controls in the template
  - plugins
 
-## Original
+## EJS / ERB style
 
 ```
 <% if( showNavigation ) { %>
@@ -28,8 +28,9 @@ Nice to haves:
   </ul>
 <% } %>
 ```
-## Pipes
+## Pipes (alternative to ERB/EJS)
 ```
+| if( showNavigation ) { |
 <ul class="nav nav-list">
 	<li class="nav-header">Categories</li>
 	<li>
@@ -43,8 +44,9 @@ Nice to haves:
 		</li>
 	| }) |
 </ul>
+| } |
 ```
-## Indent sensitive
+## CSS + Indent
 
 ```
 if showNavigation
@@ -75,4 +77,28 @@ if showNavigation
 		</li>
 	<!-- /ko -->
 </ul>
+```
+
+## JAML Style
+```javascript
+if( showNavigation ){
+  ul( {className: "nav nav-list"},
+    li( {className: "nav-header} )
+    li(
+      a( {href: "javascript://", data-category: "all"},
+         "(", span( contacts.count('all') ), ")"
+      )
+    ),
+    categories.map(function(category){
+      return li(
+        function(el){ new widget(el) },
+        a({href: "javascript://", attr: category.data},
+          span( category.name ),
+          "(",category.data,")"
+        )
+      )
+    }) 
+    })
+  )
+}
 ```
