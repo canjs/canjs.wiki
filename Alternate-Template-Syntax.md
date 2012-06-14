@@ -40,6 +40,11 @@ Positives:
 Negatives:
  - easy to make a syntax error
 
+## Magic Tags and special control magic tags (Handlebars)
+
+(Example coming soon)
+
+
 ## Pipes (alternative to ERB/EJS)
 ```
 | if( showNavigation ) { |
