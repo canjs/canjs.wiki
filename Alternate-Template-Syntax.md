@@ -28,6 +28,14 @@ Nice to haves:
   </ul>
 <% } %>
 ```
+
+Positives:
+ - lightweight (not much parsing)
+ - flexible (works with almost any JS)
+
+Negatives:
+ - easy to make a syntax error
+
 ## Pipes (alternative to ERB/EJS)
 ```
 | if( showNavigation ) { |
@@ -60,6 +68,13 @@ if showNavigation
          {{ category.name }} ({{ contacts.count('all') }})
 ```
 
+Positives
+ - very terse syntax
+ - less likely to make mistakes?
+
+Negatives
+ - harder to parse, making template engine likely bigger
+ - less flexible syntax
 
 ## Valid HTML (basically knockout)
 ```
@@ -78,6 +93,13 @@ if showNavigation
 	<!-- /ko -->
 </ul>
 ```
+
+Positives
+ - valid html
+
+Negatives
+ - likely bigger (because everything else is bigger than EJS that has live-binding)
+ - less flexible syntax? 
 
 ## JAML Style
 ```javascript
@@ -102,3 +124,10 @@ if( showNavigation ){
   )
 }
 ```
+
+Positives
+ - can probably be done very lightweight if it can be done w/o parsing
+ - valid JS
+
+Negatives
+ - I'm not sure how to make this do live-binding without parsing.
