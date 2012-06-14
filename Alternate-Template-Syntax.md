@@ -12,7 +12,7 @@ Things a live-template should be able to do:
  - hook up widgets/controls in the template
  - plugins for common use
 
-## EJS / ERB style
+##  Magic Tag but JS performs control / looping blocks ( EJS/ ERB )
 
 ```
 <% if( showNavigation ) { %>
