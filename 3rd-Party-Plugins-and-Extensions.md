@@ -1,7 +1,6 @@
-## PLUGIN NAME
+## AppSwitcher
 
-A description of it's purpose.
+Listens to changes in a can.route attribute and loads/unloads apps (can.Control). 
 
- - a link to it's source/ github site
- - a link to documentation
- - Author Name, twitter, company
+ - https://github.com/thecountofzero/tcoz/tree/master/app_switcher
+ - thecountofzero, @countofzero
