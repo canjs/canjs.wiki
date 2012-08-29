@@ -14,6 +14,7 @@
 
  - [Introducing CanJS](http://bitovi.com/blog/2012/04/introducing-canjs.html) - [Bitovi](http://bitovi.com)
  - [CanJS and Memory](http://bitovi.com/blog/2012/04/zombie-apocolypse.html) - [Bitovi](http://bitovi.com)
+ - [CanJS: The Best of Both Worlds](http://www.slideshare.net/moschel/canjs-the-best-of-both-worlds) - [@brianmoschel](http://twitter.com/brianmoschel)
 
 ### Specific Blog Posts
 
