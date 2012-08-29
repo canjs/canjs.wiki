@@ -30,3 +30,4 @@
 ### Comparison Blog Posts
 
  - [My Experience With Backbone, Ember and CanJS](http://sporto.github.com/blog/2012/08/18/backbone-ember-canjs/) - [@sebasporto](https://twitter.com/sebasporto)
+ - [Rich JavaScript Applications - the Seven Frameworks / Throne of JS](http://blog.stevensanderson.com/2012/08/01/rich-javascript-applications-the-seven-frameworks-throne-of-js-2012/) - [@StevenSanderson](https://twitter.com/StevenSanderson)
