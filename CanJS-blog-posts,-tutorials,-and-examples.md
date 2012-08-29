@@ -21,3 +21,7 @@
 
  - [Hashchange routing with can.route part 1](http://bitovi.com/blog/2012/05/hashchange-routing-can-route-1.html) - [Bitovi](http://bitovi.com)
  - [Hashchange routing with can.route part 2](http://bitovi.com/blog/2012/05/hashchange-routing-can-route-2.html) - [Bitovi](http://bitovi.com)
+
+### Comparison Blog Posts
+
+ - [My Experience With Backbone, Ember and CanJS](http://sporto.github.com/blog/2012/08/18/backbone-ember-canjs/) - [@sebasporto](https://twitter.com/sebasporto)
