@@ -23,6 +23,10 @@
  - [Hashchange routing with can.route part 1](http://bitovi.com/blog/2012/05/hashchange-routing-can-route-1.html) - [Bitovi](http://bitovi.com)
  - [Hashchange routing with can.route part 2](http://bitovi.com/blog/2012/05/hashchange-routing-can-route-2.html) - [Bitovi](http://bitovi.com)
 
+#### AMD
+
+  - [Modular TodoMVC app with CanJS and RequireJS](http://www.websector.de/blog/2012/08/26/modular-todomvc-app-with-canjs-and-requirejs/) - [@sectore](http://twitter.com/sectore)
+
 ### Comparison Blog Posts
 
  - [My Experience With Backbone, Ember and CanJS](http://sporto.github.com/blog/2012/08/18/backbone-ember-canjs/) - [@sebasporto](https://twitter.com/sebasporto)
