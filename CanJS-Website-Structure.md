@@ -19,6 +19,8 @@ Links to:
 
 ## API
 
+Formal documentation for CanJS's API
+
 ## Community
 
 Landing page for:
