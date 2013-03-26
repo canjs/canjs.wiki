@@ -10,11 +10,9 @@ Purpose: direct people how to learn CanJS.
 
 Links to:
 
- - API guide.
-
-   - CanJS Video
-   - Developing CanJS
-
+ - API guide
+ - CanJS Video
+ - Developing CanJS
  - Recipes Page
  - Docs
  - Annotated Source
