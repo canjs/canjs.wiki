@@ -1,13 +1,29 @@
- - Home
+## Home
 
    Blah Blah
 
- - About ? 
+## About ? 
 
- - Guides
+## Guides
 
- - API
+Purpose: direct people how to learn CanJS.
 
- - Community
+Links to:
 
- - Download
+ - API guide
+    - CanJS Video
+    - Developing CanJS
+ - Recipes Page
+ - Docs
+ - Annotated Source
+
+## API
+
+## Community
+
+Landing page for:
+
+ - 
+ - 
+
+## Download
