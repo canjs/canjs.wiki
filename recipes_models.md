@@ -58,7 +58,7 @@ your data persist offline. Storing your responses in `localStorage` allows you
 to get data to the view as quickly as possible.
 
 <iframe style="width: 100%; height: 300px" 
-        src="http://jsfiddle.net/moschel/73Xuk/14/embedded/result%2Cjs/" 
+        src="http://jsfiddle.net/donejs/ZhScj/embedded/result%2Cjs/" 
         allowfullscreen="allowfullscreen" 
         frameborder="0">JSFiddle</iframe>
 
