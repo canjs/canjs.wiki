@@ -5,7 +5,7 @@
 This tutorial will walk you though the basics of CanJS by building a small
 to-do app with CanJS and jQuery like this:
 
-<iframe src="http://jsfiddle.net/5zpFz/90/embedded/result,html,js,css" frameborder="0" allowfullscreen style="width: 100%; height: 300px;"></iframe>
+<iframe src="http://jsfiddle.net/donejs/c3bfy/embedded/result,html,js,css" frameborder="0" allowfullscreen style="width: 100%; height: 300px;"></iframe>
 
 To get started, click [Constructs Constructs] in the navigation to the left, or you can watch the video version.
 
