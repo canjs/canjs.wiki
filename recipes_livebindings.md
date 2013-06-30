@@ -20,7 +20,7 @@ The `prettyDate` method works with or without live-binding.  It doesn't need to 
 an observe, just a date.  Code with EJS becomes live naturally ... amazing.
 
 <iframe style="width: 100%; height: 300px" 
-        src="http://jsfiddle.net/qYdwR/36/embedded/result,html,js,css" 
+        src="http://jsfiddle.net/donejs/gvsZj/embedded/result,html,js,css" 
         allowfullscreen="allowfullscreen" 
         frameborder="0">JSFiddle</iframe>
 
