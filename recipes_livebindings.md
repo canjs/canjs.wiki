@@ -32,7 +32,7 @@ changes the value of an observe.  When you change the value of the observe, it c
 input.
 
 <iframe style="width: 100%; height: 300px" 
-        src="http://jsfiddle.net/ztWS5/5/embedded/result,html,js,css" 
+        src="http://jsfiddle.net/donejs/dffJ7/embedded/result,html,js,css" 
         allowfullscreen="allowfullscreen" 
         frameborder="0">JSFiddle</iframe>
 
