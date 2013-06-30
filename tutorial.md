@@ -1,4 +1,4 @@
-@page Tutorial Geting Started
+@page Tutorial Getting Started
 @parent guides 1
 
 @body
