@@ -71,7 +71,7 @@ Select multiple items in a tree-like structure. This control uses `can.Observe.L
 in a smart way to manage the state of the widget.
 
 <iframe style="width: 100%; height: 300px" 
-        src="http://jsfiddle.net/sTLhX/35/embedded/result,html,js,css" 
+        src="http://jsfiddle.net/donejs/XP5pv/embedded/result,html,js,css" 
         allowfullscreen="allowfullscreen" 
         frameborder="0">JSFiddle</iframe>
 
