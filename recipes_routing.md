@@ -11,7 +11,7 @@ This recipe shows how to make a history-based tabs widget and have routes
 configured independently by can.route.
 
 <iframe style="width: 100%; height: 300px" 
-        src="http://jsfiddle.net/Z9Cv5/2/embedded/result,html,js,css" 
+        src="http://jsfiddle.net/Z9Cv5/9/embedded/result,html,js,css" 
         allowfullscreen="allowfullscreen" 
         frameborder="0">JSFiddle</iframe>
 
