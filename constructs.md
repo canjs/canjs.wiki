@@ -81,7 +81,7 @@ base's `init` method inside the child's `init`:
 @codestart
 var PrivateTodo = can.Construct({
 	init: function(options) {
-		this.
+		can.Construct.prototype.init.apply(this, arguments);
 	}
 });
 @codeend
