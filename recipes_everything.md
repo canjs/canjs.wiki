@@ -93,7 +93,7 @@ Paginate through a list of links. This recipe shows how to use `can.Observe` can
 organize client state and pass it to child controls.
 
 <iframe style="width: 100%; height: 300px" 
-        src="http://jsfiddle.net/SyEXx/4/embedded/result,html,js,css" 
+        src="http://jsfiddle.net/donejs/Rtz2J/embedded/result,html,js,css" 
         allowfullscreen="allowfullscreen" 
         frameborder="0">JSFiddle</iframe>
 
