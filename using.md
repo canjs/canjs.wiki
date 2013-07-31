@@ -123,7 +123,7 @@ require({
     aliases:[
         ['can/util/library', 'can/util/dojo']
     ],
-    baseUrl : 'http://canjs.us/release/latest/amd/can.js',
+    baseUrl : 'http://canjs.com/release/latest/amd/can.js',
 });
 
 require(['can/control'], function(Control) {
