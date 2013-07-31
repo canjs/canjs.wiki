@@ -1,7 +1,7 @@
 @page Using Using CanJS
 @parent guides 2
 
-CanJS can be used with [jQuery](#jQuery), [Dojo](#Dojo), [Mootools](#Mootools), [YUI](#YUI) and [Zepto](#Zepto). You can either include it normally, or load it as an [AMD](#AMD) module with any of these libraries.
+CanJS can be used with [jQuery](#jQuery), [Dojo](#Dojo), [Mootools](#Mootools), [YUI](#YUI) and [Zepto](#Zepto). You can either include it as an inline script or load it as an [AMD](#AMD) module with any of these libraries.
 
 <h2 id="AMD">AMD</h2>
 
