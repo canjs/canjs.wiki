@@ -72,7 +72,7 @@ new Todos('#todoList', {view: 'todos2.ejs'});
 ## Listening to events
 
 Controls will automatically bind instance methods that look like event handlers.
-On this Control, _click_ events on &lit;li> elements inside `this.element` will
+On this Control, _click_ events on elements inside `this.element` will
 trigger the console log to be written to:
 
 @codestart
@@ -256,7 +256,7 @@ editor.todo(todo1);
 editor.todo(todo2);
 @codeend
 
-## Destrying Controls
+## Destroying Controls
 
 Calling `destroy` on a Control unbinds the Control's event handlers and removes
 its association with its element, but it does not remove the element from the
