@@ -62,7 +62,7 @@ Memory safety is really important, especially in long-lived, dynamic pages. CanJ
 Using templated event binding, Controls can listen to events on objects other than their element. For example, a tooltip listening to the window looks like:
 
 @codestart
-var Tooltip = can.Control({
+var Tooltip = can.Control.extend({
   '{window} click': function( el, ev ) {
     // hide only if we clicked outside the tooltip
     if (!this.element.has( ev.target ) {
