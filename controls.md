@@ -15,7 +15,7 @@ instances just like with can.Construct. Here's what the constructor for a Contro
 that manages a Todo list might look like:
 
 @codestart
-var Todos = can.Control({
+var Todos = can.Control.extend({
 	init: function(el, options) {
 		var self = this;
 		Todo.findAll({}, function(todos) {
@@ -49,7 +49,7 @@ To demonstrate this, here is another version of the Todo list Control constructo
 that can have its view overridden, and the instantiation of that Control:
 
 @codestart
-var Todos = can.Control({
+var Todos = can.Control.extend({
 	defaults: {
 		view: 'todos.ejs'
 	}
@@ -76,7 +76,7 @@ On this Control, _click_ events on elements inside `this.element` will
 trigger the console log to be written to:
 
 @codestart
-var Todos = can.Control({
+var Todos = can.Control.extend({
 	init: function(el, options) {
 		var self = this;
 		Todo.findAll({}, function(todos) {
@@ -111,7 +111,7 @@ We should put an event listener on our Todos Control to remove a Todo when its
 destruction link is clicked:
 
 @codestart
-var Todos = can.Control({
+var Todos = can.Control.extend({
 	init: function(el, options) {
 		var self = this;
 		Todo.findAll({}, function(todos) {
@@ -142,7 +142,7 @@ look up that key in the Control's `options`, and then on `window`. You can use
 this to customize the events that cause handlers to fire:
 
 @codestart
-var Todos = can.Control({
+var Todos = can.Control.extend({
 	defaults: {
 		destroyEvent: 'click'
 	}
@@ -170,7 +170,7 @@ commonplace with other MVC applications and frameworks because it ensures that
 these handlers get unbound when the control is destroyed:
 
 @codestart
-var Tooltip = can.Control({
+var Tooltip = can.Control.extend({
 	'{window} click': function(el, ev) {
 		// hide only if we clicked outside the tooltip
 		if(! this.element.has(ev.target).length) {
@@ -186,7 +186,7 @@ In that case, we could implement that functionality by listening to when Todos
 are destroyed:
 
 @codestart
-var Todos = can.Control({
+var Todos = can.Control.extend({
 	defaults: {
 		destroyEvent: 'click'
 	}
@@ -224,7 +224,7 @@ it is editing. Its `todo` method calls `on` when the Todo being edited switches,
 because it needs to rebind `{todo} updated`.
 
 @codestart
-var Editor = can.Control({
+var Editor = can.Control.extend({
 	setDesc: function() {
 		this.element.val(this.options.todo.description);
 	},
