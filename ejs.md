@@ -12,7 +12,7 @@ Here's an example of a template that might render a list of Todos:
 @codestart
 &lt;script type="text/ejs" id="todoList">
 <% for(var i = 0; i < todos.length; ++i) { %>
-	&lt;li><%= this[i].description &lt;/li>
+	&lt;li><%= this[i].attr('description') &lt;/li>
 <% } %>
 &lt;/script>
 @codeend
@@ -25,15 +25,15 @@ Todo.findAll({}, function(todos) {
 });
 @codeend
 
-As you can see from the template and the call to `can.view`, `todos` becomes
-`this` inside the template. EJS can also access the properties of the `this`
-object without having to prefix it with `this.`:
+As you can see from the template and the call to `can.view`, the `todos`
+object becomes `this` inside the template. EJS can also access the properties
+of the `this` object without having to prefix it with `this.`:
 
 @codestart
 &lt;script type="text/ejs" id="todosAndUser">
-&lt;h2> <%= user.name %>&lt;/h2>
+&lt;h2> <%= user.attr('name') %>&lt;/h2>
 <% for(var i = 0; i < todos.length; ++i) { %>
-	&lt;li><%= this[i].description &lt;/li>
+	&lt;li><%= this[i].attr('description') &lt;/li>
 <% } %>
 &lt;/script>
 @codeend
@@ -58,13 +58,17 @@ populate the template, but allows you to use for loops, if/else statements,
 switch statements, and variable declarations inside the EJS template. Because
 almost any JavaScript code is valid in `<% %>`, EJS is incredibly powerful.
 
+Due to constraints necessary for live binding to function, it is heavily
+encouraged to only have one line of JS code per pair of EJS tags in order to
+ensure that the correct scope is maintained.
+
 @codestart
 <% if(todos.attr('length') > 0) { %>
 	&lt;div>You have no to-dos.&lt;/div>
 <% } else { %>
 	&lt;ul>
 		<% todos.each(function(todo) { %>
-		&lt;li>todo.description&lt;/li>
+		&lt;li><%= todo.attr('description') %>&lt;/li>
 		<% }); %>
 	&lt;/ul>
 <% } %>
@@ -113,10 +117,10 @@ The other two magic tags are less commonly used and can be found in the
 
 ## Live binding
 
-You can make your EJS templates automatically update themselves when the data
-they are populated with changes. To do this, populate your templates with
-Observes and use `attr` to read properties. In this template, using `attr` sets
-up live binding on the `description` property of `todo`:
+Live binding will automatically update your EJS templates in the DOM whenever
+the data they are populated with changes. To do this, populate your templates
+with Observes and use `attr` to read properties. In this template, using
+`attr` sets up live binding on the `description` property of `todo`:
 
 @codestart
 &lt;li><%= todo.attr('description') %>&lt;/li>

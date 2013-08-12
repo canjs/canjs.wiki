@@ -2,14 +2,17 @@
 @parent Tutorial 3
 
 @body
-[can.view](../docs/can.view.html) loads and renders templates with the data you provide, and
-returns a documentFragment with the populated template. can.view supports many
-templating languages, but [EJS EJS] and [Mustache Mustache] allow you
-to live-bind Observes into templates.
+
+[can.view](../docs/can.view.html) loads and renders templates with the data
+you provide, and returns a documentFragment with the populated template.
+can.view supports many templating languages, but [EJS EJS] and [Mustache
+Mustache] allow you to live bind to Observes within templates. Live binding
+will dynamically update your template in the DOM automatically whenever the
+properties within Observes change.
 
 ## Loading templates
 
-You can load templates from a URL or directly from an existent script tag. To
+You can load templates from a URL or directly from an existing script tag. To
 load from a script tag, pass `can.view` the tag's ID as the first parameter. To
 load from a URL, pass the URL as the first parameter. Use the second parameter to
 pass the data to populate the template with.
@@ -20,7 +23,7 @@ content of the template inside:
 @codestart
 &lt;script type="text/ejs" id="todoList">
 <% can.each(this, function(val, key) { %>
-	&lt;li><%= val.description %>&lt;/li>
+	&lt;li><%= val.attr('description') %>&lt;/li>
 <% }); %>
 &lt;/script>
 @codeend
@@ -46,9 +49,9 @@ If the second parameter you pass to `can.view` contains Deferreds, can.view will
 instead return a Deferred that resolves to the documentFragment containing the
 populated template after all the deferreds have resolved.
 
-This aspect is most useful because `can.Model.findAll` returns a Deferred, which
-means it's easy to lead a template, retrieve one or more Models, and render the
-resulting documentFragment when everything has been loaded:
+This aspect is most useful because [Model] methods like `findAll` return a
+Deferred. This allows you to load a template, retrieve one or more Models, and
+then render the resulting documentFragment after everything has been loaded:
 
 @codestart
 can.view('todos.ejs', {
@@ -62,7 +65,7 @@ can.view('todos.ejs', {
 ## Rendering to string
 
 To render to a string instead of a documentFragment, use `can.view.render`. This
-is mainly used to include templates inside of other templates:
+is mainly used to nest templates inside of other templates:
 
 @codestart
 <% can.each(todos, function(todo, key) { %>

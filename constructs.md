@@ -1,19 +1,23 @@
-@page Constructs Constructor Functions
+@page Constructs Constructor Classes
 @parent Tutorial 0
 
-@body
-Constructor functions made with [can.Construct](../docs/can.Construct.html) are used to create objects with
-shared properties, and they make managing inheritance in JavaScript much easier.
-[Observes] \(and through Observes, [Models] and [Controls]) are based off of
-Constructs, so learning how they work is fundamental to understanding CanJS.
+@body  
 
-To create a constructor function of your own, call `can.Construct` and pass in
-an object of static properties (which will be attached directly to the 
-constructor) and an object of instance properties (which will be attached to
-each instance of the Construct):
+Constructor classes are CanJS's basic prototypal inheritance style
+classes.  These classes can be created by using
+[can.Construct](../docs/can.Construct.html). Constructs are used to create
+instantiable objects with shared properties and help make managing inheritance
+in JavaScript easier. [Observes], [Models] and
+[Controls] are based off of Constructs, so learning how they work is
+fundamental to understanding CanJS.
+
+To create a Construct of your own, call `can.Construct` with an object of static
+properties (which will be attached directly to the constructor object) along
+with an object of instance properties (which will be attached to the
+constructor's prototype):
 
 @codestart
-var Todo = can.Construct({ }, {
+var Todo = can.Construct({}, {
 	description: 'Something to do.',
 	author: 'Unknown',
 	allowedToEdit: function() {
@@ -29,15 +33,17 @@ t.allowedToEdit(); // true
 @codeend
 
 There are a few other ways to create classes with  `can.Construct`; see
-[the API](../docs) for all the details.
+[the API](../docs) for all of the details.
 
-## Inheritance
-can.Construct sets up the prototype chain so that Constructs are easy to
-subclass. Call the constructor function of the class you want to extend and give
-it the arguments you would pass to `can.Construct`:
+## Inheritance 
+
+can.Construct automatically sets up the prototype chain so that
+Constructs are easy to subclass. To subclass one of your Constructs, call the
+constructor function, passing it the same arguments that you would pass to
+`can.Construct`:
 
 @codestart
-// If only one argument is passed, they are considered instance properties.
+// If only one argument is passed, they are considered prototype properties.
 var PrivateTodo = Todo({
 	description: 'Something secret!',
 	allowedToEdit: function(account) {
@@ -51,11 +57,14 @@ p.description; // 'Something secret!'
 p.allowedToEdit({owns: function(){ return false; }}); // false
 @codeend
 
-## Initialization
-As you can see above, when a constructor function is called with `new`,
-can.Construct creates a new instance of that class. If you've supplied an
-instance method called [init](../docs/can.Construct.prototype.init.html), can.Construct will call that as well, passing
-it the arguments you passed to the constructor.
+## Initialization 
+
+As you can see above, when a constructor function is called
+with `new`, can.Construct creates a new instance of that class. If you've
+supplied an prototype method called
+[init](../docs/can.Construct.prototype.init.html), can.Construct will
+initialize the class using that method along with the arguments passed to the
+constructor.
 
 This helps make our Todo a little more configurable:
 

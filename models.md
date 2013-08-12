@@ -2,11 +2,13 @@
 @parent Tutorial 2
 
 @body
-Models are Observes that connect to a RESTful interface. They come with a set of
-methods designed to make it easy to manage changes remotely. To create a Model
-class, call `can.Model` and supply it with specific static properties that tell
-it how to interact with the server, along with any instance properties or helper
-methods the Model may need. The important static properties are:
+
+Models are special Observes that connect to RESTful services. They come with a
+set of methods designed to make it easy to manage changes remotely. To create
+a Model class, call `can.Model` and supply it with specific static properties
+that tell it how to interact with the server, along with any prototype
+properties or helper methods the Model may need. The important static
+properties are:
 
 - [findAll](../docs/can.Model.findAll.html), which describes how to get a group of
 items.
@@ -32,7 +34,7 @@ var Todo = can.Model({
 var dishesTask = new Todo({description: 'Do the dishes.'});
 @codeend
 
-Because Models are Observes, don't forget to set all your properties with `attr`.
+Because Models are Observes, don't forget to set all your properties using `attr`.
 
 ## Talking to the server
 
@@ -67,20 +69,21 @@ similar to:
 }
 @codeend
 
-(`findAll` will also accept an array from the service, but [you probably should not be returning an array from a JSON service](http://haacked.com/archive/2008/11/20/anatomy-of-a-subtle-json-vulnerability.aspx).)
+`findAll` will also accept an array from the service, but [you probably should not be returning an array from a JSON service](http://haacked.com/archive/2008/11/20/anatomy-of-a-subtle-json-vulnerability.aspx).
 
 When the service has returned, `findAll` will massage the data into Model
-instances, put them in a can.Model.List (which is like a can.Observe.List for
-Models), and pass the List to the callback in its second parameter. If there was
-an error, `findAll` will call the callback in its third parameter and pass it the
-XmlHttpRequest object used to make the call.
+instances and put them in a can.Model.List (which is like a can.Observe.List
+for Models). The resulting List will be passed to the success callback in its
+second parameter. If there was an error, `findAll` will call the error
+callback in its third parameter and pass it the XmlHttpRequest object used to
+make the call.
 
 `findAll` returns a [can.Deferred](../docs/can.Deferred.html) that will resolve to a Model
 List of items if the call succeeds and rejects to the XmlHttpRequest object if
 there is an error.
 
 `can.Model.findOne` works similarly to `findAll`, except that it retrieves a
-single Model from a server:
+single Model from a service:
 
 @codestart
 Todo.findOne({id: 1}, function(todo) {
@@ -108,11 +111,11 @@ back to the server. If the Model has an __id__, it will be updated using the
 function specified under `update`. Otherwise, can.Model assumes the Model is new
 and creates the item on the server using the function in `create`.
 
-Either way, the callback in the first parameter will be called on a successful
-save with the updated Model; if an error occurs, the callback in the second
-parameter will be called with the XmlHttpRequest object. Like `findAll`, `save`
-returns a Deferred that resolves to the updated Model on success and rejects to
-the XmlHttpRequest object on failure.
+Either way, the success callback in the first parameter will be called on a
+successful save with the updated Model; if an error occurs, the error callback
+in the second parameter will be called with the XmlHttpRequest object. Like
+`findAll`, `save` returns a Deferred that resolves to the updated Model on
+success and rejects to the XmlHttpRequest object on failure.
 
 @codestart
 var shopping = new Todo({description: "Go grocery shopping."});

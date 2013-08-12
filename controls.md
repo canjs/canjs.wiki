@@ -1,21 +1,22 @@
 @page Controls Controls
 @parent Tutorial 6
 
-@body
-Controls made with can.Control are organized, memory-leak free,
-performant, stateful UI controls. can.Control lets you create controls like
-tabs, grids, context menus, and forms, and helps you organize them into
-higher-order business units, tying them all together with [can.route](../docs/can.route.html).
-Controls fill the traditional MVC controller role, managing data through Models
-made with can.Model and directing it to be displayed through views made with
-can.view.
+@body 
 
-Because Controls are Constructs, you can create control constructors and
+Controls are organized, memory-leak free, performant, stateful UI
+controls. can.Control lets you create controls like tabs, grids, context
+menus, and forms, and helps you organize them into higher-order business
+units, tying them all together with [can.route](../docs/can.route.html).
+Controls fill the traditional MVC controller role, managing data through
+Models made with can.Model and directing it to be displayed through views made
+with can.view.
+
+Because Controls are a subclass of Constructs, you can create control constructors and
 instances just like with can.Construct. Here's what the constructor for a Control
 that manages a Todo list might look like:
 
 @codestart
-var Todos = can.Control.extend({
+var Todos = can.Control({
 	init: function(el, options) {
 		var self = this;
 		Todo.findAll({}, function(todos) {
@@ -25,11 +26,12 @@ var Todos = can.Control.extend({
 });
 @codeend
 
-When you instantiate a control, pass it a selector, element, or library-wrapped
-NodeList that corresponds to the DOM element you want the Control to set to
-`this.element` for that Control. Also pass the control an object with any options
-for that particular instance. These options will be extended off of the Control's
-constructor's static defaults and set as `this.options` for that Control.
+To instantiate a control, pass it a selector, element, or library-wrapped
+NodeList that corresponds to the DOM element you want the Control to use as
+the containing element (which will be set to `this.element` for that Control).
+Also pass the control an object with any options for that particular instance.
+These options will be extended off of the Control's constructor's static
+defaults and set as `this.options` for that Control.
 
 Here we'll initiate a Todos controller to hang off of the element with ID _todos_
 and with no options supplied:
@@ -49,7 +51,7 @@ To demonstrate this, here is another version of the Todo list Control constructo
 that can have its view overridden, and the instantiation of that Control:
 
 @codestart
-var Todos = can.Control.extend({
+var Todos = can.Control({
 	defaults: {
 		view: 'todos.ejs'
 	}
@@ -76,7 +78,7 @@ On this Control, _click_ events on elements inside `this.element` will
 trigger the console log to be written to:
 
 @codestart
-var Todos = can.Control.extend({
+var Todos = can.Control({
 	init: function(el, options) {
 		var self = this;
 		Todo.findAll({}, function(todos) {
@@ -93,15 +95,16 @@ The event handlers are passed a library-wrapped NodeList containing the element
 that was clicked, and the event. can.Control uses event delegation, so you don't
 need to rebind handlers when you add or remove elements.
 
-One of the things we want to do with our to-do list is delete Todos. This is
-made easy with event handling in can.Control. Let's say that our view template looks like this:
+One of the things that we want to do with our to-do list is delete Todos. This
+is made easy with event handling in can.Control. Let's say that our view
+template looks like this:
 
 @codestart
 &lt;script type="text/ejs" id="todoList">
 <% this.each(function(todo) { %>
 &lt;li <%= (el) -> el.data('todo', todo) %>>
 	<%= todo.attr('description'); %>
-	&lt;a class="destroy">X</a>
+	&lt;a class="destroy">X&lt;/a>
 &lt;/li>
 <% }) %>
 &lt;/script>
@@ -111,7 +114,7 @@ We should put an event listener on our Todos Control to remove a Todo when its
 destruction link is clicked:
 
 @codestart
-var Todos = can.Control.extend({
+var Todos = can.Control({
 	init: function(el, options) {
 		var self = this;
 		Todo.findAll({}, function(todos) {
@@ -132,7 +135,7 @@ var Todos = can.Control.extend({
 
 Destroying the Todo will take it out of the list of Todos being rendered
 (because the list of Todos passed into the template is a Model List), which will
-cause the template to re-render itself. This means that EJS's live binding will
+cause the template to re-render itself. This means that live binding will
 remove the appropriate &lt;li> automatically.
 
 ## Templating event handlers
@@ -142,7 +145,7 @@ look up that key in the Control's `options`, and then on `window`. You can use
 this to customize the events that cause handlers to fire:
 
 @codestart
-var Todos = can.Control.extend({
+var Todos = can.Control({
 	defaults: {
 		destroyEvent: 'click'
 	}
@@ -170,7 +173,7 @@ commonplace with other MVC applications and frameworks because it ensures that
 these handlers get unbound when the control is destroyed:
 
 @codestart
-var Tooltip = can.Control.extend({
+var Tooltip = can.Control({
 	'{window} click': function(el, ev) {
 		// hide only if we clicked outside the tooltip
 		if(! this.element.has(ev.target).length) {
@@ -186,7 +189,7 @@ In that case, we could implement that functionality by listening to when Todos
 are destroyed:
 
 @codestart
-var Todos = can.Control.extend({
+var Todos = can.Control({
 	defaults: {
 		destroyEvent: 'click'
 	}
@@ -224,7 +227,7 @@ it is editing. Its `todo` method calls `on` when the Todo being edited switches,
 because it needs to rebind `{todo} updated`.
 
 @codestart
-var Editor = can.Control.extend({
+var Editor = can.Control({
 	setDesc: function() {
 		this.element.val(this.options.todo.description);
 	},

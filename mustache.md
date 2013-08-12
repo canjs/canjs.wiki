@@ -2,14 +2,17 @@
 @parent Tutorial 5
 
 @body
-[Mustache](../docs/can.Mustache.html) provides logic-less templates that will live-bind to
-Observes. You can get Mustache functionality as a [plugin](http://canjs.us/release/latest/can.view.mustache.js)
-for CanJS. Mustach and Handlebar templates are both compatible with CanJS's
-Mustache implementation, so you can reuse any existing templates you have.
 
-Mustache is easy to get started with. Templates look like normal HTML, except
-they contain special tags for inserting data into the template, iterating
-through lists, and filtering blocks.
+[Mustache](../docs/can.Mustache.html) is a logic-less templating languages
+[which provide live binding when used with Observes. CanJS's Mustache
+implementation supports both [normal Mustache templates](http://mustache.github.io/) 
+as well as the Handlebars extensions, allowing you to easily reuse
+templates that you've already written.
+
+Mustache templates are essentially straight HTML, except that they contain
+special tags used for injecting your data into the HTML. The number of ways
+you can inject data is limited by design for simplicity and maintainability,
+but can be enhanced through the use of helpers.
 
 Here's an example of a template that might render a list of Todos:
 
@@ -21,7 +24,7 @@ Here's an example of a template that might render a list of Todos:
 &lt;/script>
 @codeend
 
-And you can use `can.view` to render the template:
+You can use `can.view` to render the template:
 
 @codestart
 Todo.findAll({}, function(todos) {
@@ -36,13 +39,13 @@ There are three kinds of magic tags used in Mustache:
 
 - `{{ }}` will HTML-escape the value enclosed inside the tags and write it to
 the template.
-- `{{{ }}}` will write the value enclosed inside the tags and write it directly
+- `{{{ }}}` will write the value enclosed inside the tags directly
 to the template without escaping it.
-- `{{! }}` will write nothing to the template and is mostly used for comments.
+- `{{! }}` is a comment that writes nothing to the template.
 
-### Keys
+### Variables
 
-Keys insert data into the template. They reference variables in the current
+Variable tags insert data into the template. They reference variables in the current
 context.
 
 This template:
@@ -57,7 +60,7 @@ given this data:
 {name: 'Alice'}
 @codeend
 
-will render thusly:
+will render the following:
 
 @codestart
 Name: Alice
@@ -65,9 +68,9 @@ Name: Alice
 
 ### Sections
 
-Sections contain text blocks and are conditionally rendered based on the value
-enclosed in the opening tag. They also change the context inside them to the
-key referenced in the opening tag.
+Sections contain text blocks and are conditionally rendered based on the
+variable enclosed in the opening tag. They also change the active context
+inside them to that of the variable referenced in the opening tag.
 
 For the following examples, we will assume the template is being populated with
 this set of data:
@@ -81,7 +84,7 @@ this set of data:
 }
 @codeend
 
-If the key is `undefined`, `null`, `false`, `''`, or `[]`, it is considered
+If the variable is `undefined`, `null`, `false`, `''`, or `[]`, it is considered
 a falsey value and the section is not rendered at all. Neither of these sections
 will render:
 
@@ -95,7 +98,7 @@ will render:
 {{#nickname}}{{.}}{{/nickname}}
 @codeend
 
-If the key is a non-empty array, the section will be rendered once for each
+If the variable is a non-empty array, the section will be rendered once for each
 element in the array. If it is truthy but not an array, the section is rendered
 once.
 
@@ -120,7 +123,7 @@ will render like this:
 &lt;/ul>
 @codeend
 
-You can also make inverted sections that render if the key referenced in the
+You can also make inverted sections that render if the variable referenced in the
 opening tag is falsey:
 
 @codestart
@@ -137,14 +140,14 @@ opening tag is falsey:
 ### Context
 
 When Mustache is resolving an object in a section, it sets the current context
-to the object value for which it is iterating. (If the key in the opening tag
-of a section was not an array, it sets the context to the value of that key.)
+to the object value for which it is iterating. (If the variable in the opening tag
+of a section was not an array, it sets the context to the value of that variable.)
 You can reference the current context as `.`.
 
 Internally, Mustache keeps a stack of contexts as the template enters nested
-sections and helpers. If a key is not found in the current context, Mustache
+sections and helpers. If a variable is not found in the current context, Mustache
 will look for the the in each successive parent context until it resolves the
-key or runs out of parent contexts.
+variable or runs out of parent contexts.
 
 For example, with this data:
 
@@ -174,14 +177,15 @@ Alice
 Eve
 @codeend
 
-Since there is no `sisters` key in the context of the elements of the `brothers`
+Since there is no `sisters` variable in the context of the elements of the `brothers`
 array, Mustache jumps up to the parent context and resolves `sisters` there.
 
 ## Helpers
 
-Mustache lets you register functions to be called from inside the template called
-helpers. Since Mustache template are logic-less, all your view logic will be
-inside helpers.
+Mustache lets you register functions to be called from inside the template
+called helpers. Since Mustache templates are logic-less, all of your view
+logic will either be manipulated outside of the template or it will be inside
+a helper.
 
 To use a helper that is local to the template you're rendering, pass it as the
 third argument to `can.view` in an object where the key is the name of the helper
@@ -242,7 +246,7 @@ can.Mustache.registerHelper('i10n', function(str, options) {
 ### Data helpers
 
 You can use the `data` helper in Mustache to associate data to an element. This
-helper will associate the current context (`.`) with a key you pass to the
+helper will associate the current context (`.`) with a variable you pass to the
 helper.
 
 For example, this template:
@@ -267,8 +271,8 @@ obj; // { firstName: 'Alice', lastName: 'Liddell'}
 
 ## Partials
 
-You can embed templates in other templates by using partials. Partials inherit
-the context where they are called. They are evaluated at render time, so you
+You can nest templates in other templates by using partials. Partials inherit
+the context from which they are called. They are evaluated at render time, so you
 should be careful to avoid infinite loops. To include a partial, put its URL or
 ID inside `{{> }}`.
 
