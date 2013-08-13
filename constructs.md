@@ -11,13 +11,13 @@ in JavaScript easier. [Observes], [Models] and
 [Controls] are based off of Constructs, so learning how they work is
 fundamental to understanding CanJS.
 
-To create a Construct of your own, call `can.Construct` with an object of static
+To create a Construct of your own, call `can.Construct.extend` with an object of static
 properties (which will be attached directly to the constructor object) along
 with an object of instance properties (which will be attached to the
 constructor's prototype):
 
 @codestart
-var Todo = can.Construct({}, {
+var Todo = can.Construct.extend({}, {
 	description: 'Something to do.',
 	author: 'Unknown',
 	allowedToEdit: function() {
@@ -32,7 +32,7 @@ t.author; // 'Unknown'
 t.allowedToEdit(); // true
 @codeend
 
-There are a few other ways to create classes with  `can.Construct`; see
+_Please note, that starting in CanJS 1.2 releases, you will not be able to create a class simply by using `can.Construct`, as that will instead try to create a new instance of a class._ There are a few other ways to create classes with  `can.Construct`; see
 [the API](../docs) for all of the details.
 
 ## Inheritance 
@@ -44,7 +44,7 @@ constructor function, passing it the same arguments that you would pass to
 
 @codestart
 // If only one argument is passed, they are considered prototype properties.
-var PrivateTodo = Todo({
+var PrivateTodo = Todo.extend({
 	description: 'Something secret!',
 	allowedToEdit: function(account) {
 		return account.owns(this);
@@ -69,7 +69,7 @@ constructor.
 This helps make our Todo a little more configurable:
 
 @codestart
-var Todo = can.Construct({
+var Todo = can.Construct.extend({
 	description: 'Something to do.',
 	author: 'Unknown',
 
@@ -88,7 +88,7 @@ If you're extending a Construct, you probably want to make sure you call the
 base's `init` method inside the child's `init`:
 
 @codestart
-var PrivateTodo = can.Construct({
+var PrivateTodo = can.Construct.extend({
 	init: function(options) {
 		can.Construct.prototype.init.apply(this, arguments);
 	}
