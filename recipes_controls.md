@@ -9,7 +9,7 @@ The following recipes explore making UI widgets with `can.control`.
 The following recipes builds a simple tabs widget.
 
 <iframe style="width: 100%; height: 300px" 
-        src="http://jsfiddle.net/wSaGm/1/embedded/result,html,js,css" 
+        src="http://jsfiddle.net/donejs/3wtLW/embedded/result,html,js,css" 
         allowfullscreen="allowfullscreen" 
         frameborder="0">JSFiddle</iframe>
 
@@ -46,7 +46,7 @@ explain how it keeps memory leaks from happening. Click on one of the items
 to see a tooltip, click somewhere else to remove it.
 
 <iframe style="width: 100%; height: 300px" 
-        src="http://jsfiddle.net/imjoshdean/2VQSb/embedded/result,html,js,css" 
+        src="http://jsfiddle.net/donejs/3wtLW/embedded/result,html,js,css" 
         allowfullscreen="allowfullscreen" 
         frameborder="0">JSFiddle</iframe>
 
