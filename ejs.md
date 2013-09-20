@@ -12,7 +12,7 @@ Here's an example of a template that might render a list of Todos:
 @codestart
 &lt;script type="text/ejs" id="todoList">
 <% for(var i = 0; i < todos.length; ++i) { %>
-	&lt;li><%= this[i].attr('description') &lt;/li>
+	&lt;li><%= todos[i].attr('description') &lt;/li>
 <% } %>
 &lt;/script>
 @codeend
@@ -33,7 +33,7 @@ of the `this` object without having to prefix it with `this.`:
 &lt;script type="text/ejs" id="todosAndUser">
 &lt;h2> <%= user.attr('name') %>&lt;/h2>
 <% for(var i = 0; i < todos.length; ++i) { %>
-	&lt;li><%= this[i].attr('description') &lt;/li>
+	&lt;li><%= todos[i].attr('description') &lt;/li>
 <% } %>
 &lt;/script>
 @codeend
