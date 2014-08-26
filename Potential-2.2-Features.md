@@ -45,3 +45,7 @@ Documentation
  - Improved Guides
  - Improved Docs
  - Improved Homepage
+
+Misc
+
+- [Standalone compatibility utility](https://github.com/bitovi/canjs/issues/1217)
