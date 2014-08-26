@@ -28,7 +28,7 @@ Stache:
 Tools and Debugging:
 
  - [CanJS Inspector](https://github.com/bitovi/canjs/issues/1144). [+1](http://bithub.com/event/41401)
- - Misc: [Constructor names visible in debugger](https://github.com/bitovi/canjs/issues/1000), Turn off enumerable values.
+ - Misc: [Constructor names visible in debugger](https://github.com/bitovi/canjs/issues/1000), Turn off enumerable values. [+1](http://bithub.com/event/36871)
 
 Routing
 
