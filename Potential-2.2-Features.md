@@ -7,7 +7,7 @@ Modeling:
 
 Components:
 
-- [Improving communication and message passing between components](https://github.com/bitovi/canjs/issues/1209)
+- [Improving communication and message passing between components](https://github.com/bitovi/canjs/issues/1209). [+1](http://bithub.com/event/43589)
 - [Support custom elements outside a template and bridge to web component technology.](https://github.com/bitovi/canjs/issues/730)
 - [Mixin component behavior as attributes](https://github.com/bitovi/canjs/issues/648)
 - [Implement content select attribute](https://github.com/bitovi/canjs/issues/500)
@@ -27,7 +27,7 @@ Stache:
 
 Tools and Debugging:
 
- - [CanJS Inspector](https://github.com/bitovi/canjs/issues/1144)
+ - [CanJS Inspector](https://github.com/bitovi/canjs/issues/1144). [+1](http://bithub.com/event/41401)
  - Misc: [Constructor names visible in debugger](https://github.com/bitovi/canjs/issues/1000), Turn off enumerable values.
 
 Routing
