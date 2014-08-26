@@ -2,7 +2,7 @@ Modeling:
 
  - [validation improvements](https://github.com/bitovi/canjs/issues/1111)
  - [can.connect for advanced persistent data behavior](https://github.com/bitovi/canjs/issues/1213). [+1](http://bithub.com/event/43923)
- - [List helpers](https://github.com/bitovi/canjs/issues/192)
+ - [List helpers](https://github.com/bitovi/canjs/issues/192).
  - [Dirty Checking](https://github.com/bitovi/canjs/issues/1214). [+1](http://bithub.com/event/43945)
 
 Components:
