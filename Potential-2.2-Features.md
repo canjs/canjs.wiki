@@ -18,7 +18,7 @@ Bindings:
 - [can-checked replaces can-value where appropriate](https://github.com/bitovi/canjs/issues/1205)
 - [can-href link helper](https://github.com/bitovi/canjs/issues/1103). [+1](http://bithub.com/event/40391)
 - [can-animate](https://github.com/bitovi/canjs/issues/1005). [+1](http://bithub.com/event/36984)
-- [Expose keyboard mappings to allow matching key events besides can-enter.](https://github.com/bitovi/canjs/issues/728)
+- [Expose keyboard mappings to allow matching key events besides can-enter.](https://github.com/bitovi/canjs/issues/728). [VOTE](http://bithub.com/event/25827)
 
 Stache:
  - [Make deferreds observable](https://github.com/bitovi/canjs/issues/179)
