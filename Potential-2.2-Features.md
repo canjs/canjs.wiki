@@ -21,7 +21,7 @@ Bindings:
 - [Expose keyboard mappings to allow matching key events besides can-enter.](https://github.com/bitovi/canjs/issues/728). [VOTE](http://bithub.com/event/25827)
 
 Stache:
- - [Make deferreds observable](https://github.com/bitovi/canjs/issues/179)
+ - [Make deferreds observable](https://github.com/bitovi/canjs/issues/179). [+1](http://bithub.com/event/25912)
  - [Dynamic property access with mustache and stache](https://github.com/bitovi/canjs/issues/1157)
  - [In page templates](https://github.com/bitovi/canjs/issues/1215). [+1](http://bithub.com/event/43978)
 
