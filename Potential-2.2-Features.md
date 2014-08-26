@@ -23,7 +23,7 @@ Bindings:
 Stache:
  - [Make deferreds observable](https://github.com/bitovi/canjs/issues/179)
  - [Dynamic property access with mustache and stache](https://github.com/bitovi/canjs/issues/1157)
- - [In page templates](https://github.com/bitovi/canjs/issues/1215)
+ - [In page templates](https://github.com/bitovi/canjs/issues/1215) [VOTE](http://bithub.com/event/43978)
 
 Tools and Debugging:
 
@@ -32,7 +32,7 @@ Tools and Debugging:
 
 Routing
 
- - [High-level routing and component glue.](https://github.com/bitovi/canjs/issues/1216)
+ - [High-level routing and component glue.](https://github.com/bitovi/canjs/issues/1216) [VOTE](http://bithub.com/event/43980)
 
 Performance
 
