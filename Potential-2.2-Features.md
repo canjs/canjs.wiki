@@ -1,9 +1,9 @@
 Modeling:
 
  - [validation improvements](https://github.com/bitovi/canjs/issues/1111)
- - [can.connect for advanced persistent data behavior](https://github.com/bitovi/canjs/issues/1213)
+ - [can.connect for advanced persistent data behavior](https://github.com/bitovi/canjs/issues/1213). [+1](http://bithub.com/event/43923)
  - [List helpers](https://github.com/bitovi/canjs/issues/192)
- - [Dirty Checking](https://github.com/bitovi/canjs/issues/1214) [+1](http://bithub.com/event/43945)
+ - [Dirty Checking](https://github.com/bitovi/canjs/issues/1214). [+1](http://bithub.com/event/43945)
 
 Components:
 
@@ -23,7 +23,7 @@ Bindings:
 Stache:
  - [Make deferreds observable](https://github.com/bitovi/canjs/issues/179)
  - [Dynamic property access with mustache and stache](https://github.com/bitovi/canjs/issues/1157)
- - [In page templates](https://github.com/bitovi/canjs/issues/1215) [VOTE](http://bithub.com/event/43978)
+ - [In page templates](https://github.com/bitovi/canjs/issues/1215). [+1](http://bithub.com/event/43978)
 
 Tools and Debugging:
 
@@ -32,7 +32,7 @@ Tools and Debugging:
 
 Routing
 
- - [High-level routing and component glue.](https://github.com/bitovi/canjs/issues/1216) [VOTE](http://bithub.com/event/43980)
+ - [High-level routing and component glue.](https://github.com/bitovi/canjs/issues/1216). [+1](http://bithub.com/event/43980)
 
 Performance
 
