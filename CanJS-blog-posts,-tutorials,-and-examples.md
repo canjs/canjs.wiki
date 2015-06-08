@@ -1,6 +1,6 @@
 ## Example Sites with Tutorials
 
- - [CanJS Recipes](http://canjs.us/recipes.html)
+ - [CanJS Recipes](http://canjs.com/guides/Recipes.html)
 
    A wide variety of CanJS examples covering all parts of CanJS.
 
