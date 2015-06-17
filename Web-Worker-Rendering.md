@@ -77,3 +77,8 @@ Sent from browser -> worker when a DOM event occurs matching one of the EventDes
   event: Event
 }
 ```
+
+# Questions
+
+* Do we need to reconstruct the VDOM on the browser-side to do diffing?
+* How to identify a Node.  Either an id or path.  If using a path how do we get that? We can walk up the parentNodes but will have to use `indexOf()`.
