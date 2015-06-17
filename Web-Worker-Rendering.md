@@ -6,7 +6,7 @@ These are notes on the implementation of Web Worker Rendering.
 
 User application is loaded in a Web Worker.  can-min loads in the Browser window to handle event delegation and diffing/patching the real DOM.
 
-* (worker) Initial render to virtual DOM. postMessage result.
+* (worker) Initial render to virtual DOM. postMessage diff.
 * (worker) Sends message on which DOM events need to be listened to.
 * (browser) Receive initial result.  Diff/patch existing DOM.
 * (browser) Receives DOM event list, sets up listeners.
@@ -18,7 +18,7 @@ When data changes it will trigger can/view/live to update the Virtual DOM. We ca
 * (worker) Send changed vdom element with its path like "0.2.0.1".
   * Or possibly an id assigned to each Node.
   * Batch changes together to reduce the number of messages needed.
-* (browser) Receive vdom element, find real DOM counterpart diff/patch.
+* (browser) Receive vdom diff, find real DOM counterpart and apply patch.
 
 ## DOM Events
 
@@ -40,18 +40,19 @@ This is the message that is sent from worker -> browser when a render takes plac
 
 ```
 {
-  changes: [VDOMLike],
+  changes: [VDOMDiff],
   events: [EventDescriber]
 }
 ```
 
-### VDomLike
+### VDOMDiff
 
-A plain object that is the serialized version of a vdom Element.  In addition to those properties it also contains:
+An object containing a path to the element that changed and a diff that can be applied to update it.
 
 ```
 {
-  path: "0.0.1.2.0" // Path starting with document.documentElement to find the element.
+  path: "0.0.1.2.0", // Path starting with document.documentElement to find the element.
+  diff: {}
 }
 ```
 
@@ -80,5 +81,4 @@ Sent from browser -> worker when a DOM event occurs matching one of the EventDes
 
 # Questions
 
-* Do we need to reconstruct the VDOM on the browser-side to do diffing?
-* How to identify a Node.  Either an id or path.  If using a path how do we get that? We can walk up the parentNodes but will have to use `indexOf()`.
+* How to identify a Node.  Either an id or path.  What is the most efficient way to generate a path?
