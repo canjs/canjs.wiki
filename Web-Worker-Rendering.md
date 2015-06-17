@@ -66,3 +66,14 @@ These are action that need to be taken on DOM events happening on the browser si
   action: "bind" // or "unbind"
 }
 ```
+
+## Event Message
+
+Sent from browser -> worker when a DOM event occurs matching one of the EventDescribers.  Sent back from worker -> browser when the worker code doesn't call preventDefault()
+
+```
+{
+  elementPath: "0.0.1.2.0",
+  event: Event
+}
+```
