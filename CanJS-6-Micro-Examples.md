@@ -91,7 +91,7 @@ customElements.define("my-counter", MyCounter);
 ### Make property required
 
 ```html
-<my-counter count="2"></my-counter>
+<my-counter></my-counter>
 
 <script type="module">
 import {StacheElement, fromAttribute} from "//unpkg.com/can@6/core.mjs";
