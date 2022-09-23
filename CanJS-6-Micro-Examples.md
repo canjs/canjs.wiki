@@ -259,6 +259,15 @@ We even named our functions for you:
 
 ![image](https://user-images.githubusercontent.com/78602/191983802-8b7bf416-ca7c-4c60-853c-4da59d02df2a.png)
 
+Also available in the view:
+
+```html
+{{# if( this.isEven ) }}
+   {{debugger}}
+   <p>The count is even. </p>
+{{ else }}
+```
+
 
 ## Data Stuff
 
