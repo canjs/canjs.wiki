@@ -159,7 +159,7 @@ console.log( myCounter.firstElementChild.innerHTML ) //-> "1"
 
 ## Deriving Values
 
-Simple getter
+### Simple getter
 
 ```html
 <my-counter></my-counter>
@@ -193,7 +193,7 @@ customElements.define("my-counter", MyCounter);
 </script>
 ```
 
-## Reducer-ish patterns
+### Reducer-ish patterns
 
 The listenTo gets torn down when the property is no longer listened to
 
@@ -242,4 +242,96 @@ class MyCounter extends StacheElement {
 
 customElements.define("my-counter", MyCounter);
 </script>
+```
+
+## Data Stuff
+
+### Loading Data
+
+```html
+<todo-list></todo-list>
+
+<script type="module">
+import {fixture,
+ObservableArray,
+ObservableObject,
+realtimeRestModel,
+StacheElement,
+type} from "//unpkg.com/can@6/core.mjs";
+
+mockService();
+
+class Todo extends ObservableObject {
+		static props = {
+				id: { identity: true },
+				dueDate: {
+					type: type.maybeConvert(Date),
+				}
+		}
+}
+
+class TodoListModel extends ObservableArray {
+		static items = Todo;
+}
+
+const todoConnection = realtimeRestModel({
+		Map: Todo,
+		List: TodoListModel,
+		url: "/api/todos/{id}"
+});
+
+class TodoList extends StacheElement {
+		static view = `
+				<ul>
+						{{# if(this.todosPromise.isResolved) }}
+								{{# for(todo of this.todosPromise.value) }}
+										<li>
+												<input type='checkbox'
+														checked:bind='todo.complete'/>
+												<label>{{ todo.name }}</label>
+												<input type='date'
+														valueAsDate:bind='todo.dueDate'/>
+										</li>
+								{{/ for }}
+						{{/ if }}
+						{{# if(this.todosPromise.isPending) }}
+								<li>Loading ...</li>
+						{{/ if }}
+				</ul>
+		`;
+
+		static props = {
+				todosPromise: {
+						get default(){
+							return Todo.getList();
+						}
+				}
+		};
+}
+
+customElements.define("todo-list", TodoList);
+
+
+function mockService(){
+	var terms = ["can you","please","","","",""],
+			verbs = ["clean","walk","do","vaccum","organize","fold","wash","dust","pay","cook","get","take out"],
+			subjects = ["dog","laundry","diapers","clothes","car","windows","carpet","taxes","food","gas","trash"];
+
+	var dayInMS = 24*60*60*1000;
+	var lastWeek = new Date() - (7*dayInMS);
+	var fourWeeks = new Date().getTime() + (4*7*dayInMS);
+
+	var todoStore = fixture.store(20, function(){
+			return {
+					complete: fixture.rand([true, false],1)[0],
+					dueDate: new Date( fixture.rand(lastWeek, fourWeeks) ).toString(),
+					name: (fixture.rand(terms,1)[0]+" "+fixture.rand(verbs,1)[0]+" "+fixture.rand(subjects,1)[0]).trim()
+			}
+	}, Todo);
+
+	fixture("/api/todos/{id}", todoStore);
+	fixture.delay = 500;
+}
+</script>
+
 ```
