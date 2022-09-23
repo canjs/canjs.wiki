@@ -155,3 +155,91 @@ console.log( myCounter.firstElementChild.innerHTML ) //-> "1"
 
 </script>
 ```
+
+
+## Deriving Values
+
+Simple getter
+
+```html
+<my-counter></my-counter>
+
+<script type="module">
+import {StacheElement, fromAttribute} from "//unpkg.com/can@6/core.mjs";
+
+class MyCounter extends StacheElement {
+	static view = `
+		Count: <span>{{ this.count }}</span>
+		<button on:click="this.increment()">+1</button>
+		{{# if( this.isEven ) }}
+			<p>The count is even. </p>
+		{{/ }}
+	`;
+
+	static props = {
+		count: {default: 0, type: Number, bind: fromAttribute}
+	};
+
+	increment() {
+		this.count++;
+	}
+
+	get isEven(){
+		return (this.count % 2) === 0;
+	}
+}
+
+customElements.define("my-counter", MyCounter);
+</script>
+```
+
+## Reducer-ish patterns
+
+The listenTo gets torn down when the property is no longer listened to
+
+```html
+<my-counter></my-counter>
+
+<script type="module">
+import {StacheElement, fromAttribute} from "//unpkg.com/can@6/core.mjs";
+
+class MyCounter extends StacheElement {
+	static view = `
+		Count: <span>{{ this.count }}</span>
+	  <button on:click="this.decrement()">-1</button>
+		<button on:click="this.increment()">+1</button>
+		<p>The count has been changed {{this.countChangeCount}} times.<p>
+		{{# if( this.isEven ) }}
+			<p>The count is even. </p>
+		{{ else }}
+			<p>The count is odd. </p>
+		{{/}}
+	`;
+
+	static props = {
+		count: {default: 0, type: Number, bind: fromAttribute},
+
+		countChangeCount: {
+			value({listenTo, resolve}) {
+				let countChangeCount = resolve(0);
+				listenTo("count", ()=> resolve(++countChangeCount) );
+			}
+		}
+	};
+
+	increment() {
+		this.count++;
+	}
+	decrement() {
+		this.count--;
+	}
+
+	get isEven(){
+		return (this.count % 2) === 0;
+	}
+
+}
+
+customElements.define("my-counter", MyCounter);
+</script>
+```
