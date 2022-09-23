@@ -244,6 +244,22 @@ customElements.define("my-counter", MyCounter);
 </script>
 ```
 
+## Debugging
+
+### The stack
+
+```
+listenTo("count", ()=> {
+  debugger;
+  resolve(++countChangeCount)
+});
+```
+
+We even named our functions for you:
+
+![image](https://user-images.githubusercontent.com/78602/191983802-8b7bf416-ca7c-4c60-853c-4da59d02df2a.png)
+
+
 ## Data Stuff
 
 ### Loading Data
